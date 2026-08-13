@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edukacja to inwestycja | ZNP</title>
+<meta name="description" content="Obywatelska inicjatywa ZNP „Godne płace i wysoki prestiż nauczycieli” czeka w Sejmie od 18 listopada 2021 r. Licznik mrożenia projektu bije. Edukacja to inwestycja, nie koszt.">
+<!-- TODO: przed publikacją podmienić na absolutny URL produkcyjny -->
+<meta property="og:title" content="Edukacja to inwestycja">
+<meta property="og:description" content="Licznik mrożenia obywatelskiego projektu ZNP w Sejmie bije od 18 listopada 2021 r. Podpisz petycję do Premiera.">
+<meta property="og:image" content="znp_KV_edukacja-to-inwestycja_b.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/znp-logo.png" type="image/png">
+<link rel="preload" as="image" href="znp_KV_edukacja-to-inwestycja_b.jpg" media="(min-width: 820px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,200;0,300;0,400;0,600;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --raspberry: #9F0043;      /* tło z KV */
+    --raspberry-deep: #850038; /* ciemniejszy pas sekcji */
+    --plum: #33001A;           /* stopka, tekst na bieli */
+    --vermilion: #EE2D24;      /* świece wykresu z KV */
+    --white: #FFFFFF;
+    --white-soft: rgba(255,255,255,.82);
+    --line: rgba(255,255,255,.35);
+    --maxw: 1160px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    font-family: "Archivo", "Trebuchet MS", sans-serif;
+    background: var(--raspberry);
+    color: var(--white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--vermilion); color: var(--white); }
+
+  .skip-link {
+    position: absolute; left: -999px; top: 0; z-index: 100;
+    background: var(--white); color: var(--plum);
+    padding: .6rem 1.2rem; font-weight: 700;
+  }
+  .skip-link:focus { left: 0; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  /* ---------- pasek górny ---------- */
+  header.topbar {
+    position: absolute; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: var(--maxw); margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem) clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .logo { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--white); }
+  .logo img { width: clamp(52px, 6vw, 72px); height: auto; display: block; }
+  .logo span {
+    font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    max-width: 12rem; line-height: 1.3;
+  }
+  /* menu mobilne — topbar jest widoczny tylko <820px (desktop nawiguje pigułkami z KV) */
+  .menu-toggle {
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 50px; height: 46px; padding: 12px 11px;
+    background: transparent; border: 2px solid var(--white); border-radius: 10px;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .menu-toggle span {
+    display: block; height: 2px; width: 100%; background: var(--white);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  nav.pills {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--raspberry-deep);
+    padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem) 1.4rem;
+    flex-direction: column; gap: .75rem;
+    box-shadow: 0 14px 30px rgba(0,0,0,.25);
+  }
+  nav.pills.open { display: flex; }
+  nav.pills .pill { text-align: center; }
+
+  /* pigułki jak na KV: białe, ciemny tekst, wersaliki */
+  .pill {
+    display: inline-block;
+    background: var(--white); color: var(--plum);
+    border: 2px solid var(--white); border-radius: 999px;
+    padding: .7rem 1.6rem;
+    font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap;
+    transition: background .18s ease, color .18s ease;
+  }
+  .pill:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--white); }
+  .pill--ghost { background: transparent; color: var(--white); }
+  .pill--ghost:hover { background: var(--white); border-color: var(--white); color: var(--plum); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(7rem, 16vh, 10rem) 0 clamp(3rem, 8vh, 5rem);
+  }
+  .hero svg.chart {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+    opacity: .9; pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  /*
+    MIEJSCE NA GRAFIKĘ ZNP: docelowo w hero wchodzi wycięty Kopernik z KV
+    (warstwa PNG bez tła od grafika ZNP) — pozycjonowany absolutnie po lewej,
+    za treścią. Patrz klasa .kopernik-slot niżej.
+  */
+
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 6.8rem);
+    line-height: .95; letter-spacing: -.01em;
+    font-weight: 900;
+  }
+  .hero h1 em {
+    display: block;
+    font-weight: 300; font-style: italic; letter-spacing: .01em;
+    font-size: .72em;
+  }
+  .hero p.lead {
+    margin: 1.6rem 0 0; max-width: 34rem;
+    font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--white-soft);
+  }
+
+  /* licznik w ramce — jak na KV */
+  .counter {
+    margin: clamp(2rem, 5vh, 3.2rem) 0 0;
+    border: 2px solid var(--white);
+    display: inline-flex; align-items: stretch;
+    padding: clamp(1rem, 2.5vw, 1.6rem) clamp(1.2rem, 3vw, 2.2rem);
+    gap: clamp(.6rem, 2vw, 1.4rem);
+    flex-wrap: wrap;
+  }
+  .counter .unit { text-align: center; min-width: 2ch; }
+  .counter .num {
+    font-weight: 200; font-variant-numeric: tabular-nums;
+    font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1;
+    display: block;
+  }
+  .counter .sep {
+    font-weight: 200; font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1;
+    align-self: flex-start;
+  }
+  .counter .lbl {
+    display: block; margin-top: .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--white-soft);
+  }
+  .counter-caption { margin-top: 1rem; font-size: .95rem; color: var(--white-soft); max-width: 36rem; }
+  .counter-caption strong { color: var(--white); }
+
+  .hero .cta-row { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: clamp(2rem, 5vh, 3rem); }
+
+  /* nakładki na KV — widoczne tylko na desktopie */
+  .kv-nav, .kv-logo-link { display: none; }
+
+  /*
+    Desktop: hero = pełny key visual (16:9). Elementy interaktywne leżą
+    DOKŁADNIE na swoich wypalonych w grafice odpowiednikach (współrzędne
+    zmierzone na oryginale 1920x1080):
+      - ramka licznika: 632-1318 px w poziomie, 680-856 px w pionie,
+      - pigułki: y 935-1014, każda ok. 475 px szerokości.
+    Żywy licznik i prawdziwe linki przykrywają statyczne elementy z JPG.
+  */
+  @media (min-width: 820px) {
+    header.topbar { display: none; }
+    .hero {
+      min-height: 0; padding: 0; display: block;
+      aspect-ratio: 16 / 9;
+      /* cały KV zawsze mieści się w oknie: ogranicza go szerokość LUB wysokość ekranu */
+      width: min(100%, calc(100vh * 16 / 9));
+      width: min(100%, calc(100svh * 16 / 9));
+      margin: 0 auto;
+      container-type: inline-size;
+      background: var(--raspberry) url("znp_KV_edukacja-to-inwestycja_b.jpg") center / 100% 100% no-repeat;
+    }
+    .hero svg.chart { display: none; }
+    .hero .wrap { position: static; }
+    .hero .cta-row { display: none; }
+    /* treść hero czytelna dla czytników ekranu — wizualnie zastępuje ją grafika */
+    .hero h1, .hero p.lead, .hero .counter-caption {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .counter {
+      position: absolute; margin: 0; padding: 0 1.2%;
+      left: 32.85%; top: 62.85%; width: 35.95%; height: 16.55%;
+      background: var(--raspberry);
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.1cqw; flex-wrap: nowrap;
+    }
+    .counter .num { font-size: 3.4cqw; }
+    .counter .sep { font-size: 3.4cqw; align-self: center; transform: translateY(-0.7cqw); }
+    .counter .lbl { font-size: .6cqw; margin-top: .45cqw; }
+
+    .kv-logo-link { display: block; position: absolute; left: 1.8%; top: 3.6%; width: 9.4%; height: 20.5%; }
+    .kv-nav { display: block; }
+    .kv-nav .pill {
+      position: absolute; padding: 0; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1cqw; top: 86.2%; height: 8.1%; width: 25.4%;
+    }
+    .kv-pill-1 { left: 9.75%; }
+    .kv-pill-2 { left: 37.3%; }
+    .kv-pill-3 { left: 64.85%; }
+  }
+
+  /* ---------- sekcje wspólne ---------- */
+  section { padding: clamp(4rem, 10vh, 7rem) 0; }
+  .kicker {
+    display: inline-block; margin-bottom: 1.1rem;
+    font-size: .78rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--vermilion);
+  }
+  .on-dark .kicker { color: var(--white); opacity: .75; }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.05; font-weight: 900;
+    letter-spacing: -.01em; max-width: 22ch;
+  }
+  .section-intro { margin-top: 1.4rem; max-width: 40rem; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+
+  /* ---------- licznik mrożenia / oś czasu ---------- */
+  #licznik { background: var(--raspberry-deep); }
+  #licznik .section-intro { color: var(--white-soft); }
+
+  .timeline { margin-top: clamp(2.5rem, 6vh, 4rem); position: relative; list-style: none; }
+  .timeline::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 11px;
+    width: 2px; background: var(--line);
+  }
+  .event {
+    position: relative; padding: 0 0 2.6rem 3rem; max-width: 44rem;
+  }
+  .event:last-child { padding-bottom: 0; }
+  /* węzeł osi = świeca z wykresu */
+  .event::before {
+    content: ""; position: absolute; left: 4px; top: .2rem;
+    width: 16px; height: 34px; background: var(--vermilion);
+  }
+  .event::after {
+    content: ""; position: absolute; left: 11px; top: -.4rem;
+    width: 2px; height: 12px; background: var(--vermilion);
+  }
+  .event--frozen::before { background: transparent; border: 2px solid var(--line); }
+  .event time {
+    display: block; font-size: .8rem; font-weight: 800; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--white-soft); margin-bottom: .35rem;
+  }
+  .event h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: .4rem; }
+  .event p { color: var(--white-soft); font-size: .98rem; }
+
+  /* ---------- godne płace (jasna sekcja pod infografiki) ---------- */
+  #godne-place { background: var(--white); color: var(--plum); }
+  #godne-place h2 { color: var(--raspberry); }
+  #godne-place .section-intro { color: #56203B; }
+
+  .cards {
+    margin-top: clamp(2.5rem, 6vh, 4rem);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+  }
+  .card {
+    border: 2px solid var(--raspberry);
+    padding: 1.8rem 1.6rem;
+  }
+  .card .big {
+    display: block; font-weight: 900; color: var(--raspberry);
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; margin-bottom: .7rem;
+  }
+  .card p { font-size: .95rem; }
+
+  .infographics {
+    margin-top: 1.4rem;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+  }
+  /* placeholdery — podmienić na infografiki od ZNP */
+  .infographic-slot {
+    aspect-ratio: 4 / 5;
+    border: 2px dashed rgba(159,0,67,.45);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 1.2rem;
+    color: rgba(159,0,67,.75);
+    font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+
+  /* ---------- petycja ---------- */
+  #petycja { text-align: center; }
+  #petycja h2 { margin: 0 auto; }
+  #petycja .section-intro { margin-left: auto; margin-right: auto; color: var(--white-soft); }
+  #petycja .pill--big {
+    margin-top: 2.4rem;
+    font-size: 1rem; padding: 1.1rem 3rem;
+  }
+
+  /* ---------- stopka ---------- */
+  footer { background: var(--plum); padding: 3.2rem 0 2rem; }
+  .f-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 2.5rem 4rem; flex-wrap: wrap; padding-bottom: 2.2rem;
+  }
+  .f-brand { display: flex; align-items: flex-start; gap: 1.1rem; max-width: 24rem; }
+  .f-brand img {
+    width: 52px; height: auto; display: block;
+    background: var(--raspberry); padding: 6px 8px; border-radius: 8px;
+  }
+  .f-name {
+    font-size: .8rem; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; line-height: 1.45;
+  }
+  .f-tick { margin-top: .55rem; font-size: .85rem; color: rgba(255,255,255,.6); }
+  .f-tick strong { color: var(--white); font-variant-numeric: tabular-nums; }
+  .f-cols { display: flex; gap: clamp(2rem, 6vw, 5rem); flex-wrap: wrap; }
+  .f-col { display: flex; flex-direction: column; gap: .55rem; }
+  .f-head {
+    font-size: .7rem; font-weight: 800; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--vermilion); margin-bottom: .35rem;
+  }
+  .f-col a { color: var(--white); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  .f-col a:hover { text-decoration: underline; }
+  .f-bottom {
+    border-top: 1px solid rgba(255,255,255,.14); padding-top: 1.4rem;
+    display: flex; justify-content: space-between; gap: .6rem 2rem; flex-wrap: wrap;
+  }
+  .f-bottom p { font-size: .8rem; color: rgba(255,255,255,.55); }
+  /* na mobile stopka bez kolumn linków — wycentrowana marka, licznik i copyright */
+  @media (max-width: 819px) {
+    .f-cols { display: none; }
+    .f-top { justify-content: center; padding-bottom: 1.6rem; }
+    .f-brand { flex-direction: column; align-items: center; text-align: center; }
+    .f-bottom { flex-direction: column; align-items: center; text-align: center; gap: .3rem; }
+  }
+
+  /* ---------- animacja wejścia ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- responsywność ---------- */
+  @media (max-width: 900px) {
+    .cards, .infographics { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .pill { padding: .55rem 1.1rem; font-size: .72rem; }
+    .cards, .infographics { grid-template-columns: 1fr; }
+    /* wąski ekran: dni na całą szerokość, pod spodem g/m/s — bez dwukropków */
+    .counter {
+      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem .5rem; padding: 1.4rem 1rem 1.6rem; justify-items: center;
+    }
+    .counter .sep { display: none; }
+    .counter .unit:first-of-type { grid-column: 1 / -1; }
+    .counter .unit:first-of-type .num { font-size: 4.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#licznik">Przejdź do treści</a>
+
+<header class="topbar">
+  <a class="logo" href="#" aria-label="ZNP — strona główna kampanii">
+    <img src="assets/znp-logo.png" alt="Logo Związku Nauczycielstwa Polskiego">
+    <span>Związek Nauczycielstwa Polskiego</span>
+  </a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="pills" id="menu" aria-label="Nawigacja">
+    <a class="pill pill--ghost" href="#godne-place">Godne płace</a>
+    <a class="pill pill--ghost" href="#licznik">Licznik mrożenia</a>
+    <a class="pill" href="#petycja">Petycja do Premiera</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Edukacja to inwestycja — licznik mrożenia projektu">
+    <!-- dekoracyjny wykres świecowy — motyw z KV -->
+    <svg class="chart" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polyline points="-20,760 140,690 240,720 420,540 560,600 760,430 900,470 1080,300 1220,350 1460,160"
+                fill="none" stroke="#EE2D24" stroke-width="2" opacity=".8"/>
+      <g fill="#EE2D24">
+        <rect x="128" y="620" width="26" height="140"/>
+        <rect x="404" y="470" width="26" height="120"/>
+        <rect x="548" y="560" width="26" height="80"/>
+        <rect x="888" y="410" width="26" height="110"/>
+        <rect x="1208" y="290" width="26" height="120"/>
+        <rect x="1370" y="150" width="26" height="160"/>
+      </g>
+      <g stroke="#EE2D24" stroke-width="2">
+        <line x1="141" y1="590" x2="141" y2="780"/>
+        <line x1="417" y1="440" x2="417" y2="610"/>
+        <line x1="561" y1="530" x2="561" y2="660"/>
+        <line x1="901" y1="380" x2="901" y2="540"/>
+        <line x1="1221" y1="260" x2="1221" y2="430"/>
+        <line x1="1383" y1="120" x2="1383" y2="330"/>
+      </g>
+    </svg>
+
+    <!-- klikalne nakładki na wypalone w KV logo i pigułki (desktop) -->
+    <a class="kv-logo-link" href="https://znp.edu.pl" aria-label="Związek Nauczycielstwa Polskiego"></a>
+    <nav class="kv-nav" aria-label="Nawigacja">
+      <a class="pill kv-pill-1" href="#godne-place">Godne płace</a>
+      <a class="pill kv-pill-2" href="#licznik">Licznik mrożenia projektu</a>
+      <a class="pill kv-pill-3" href="#petycja">Petycja do Premiera</a>
+    </nav>
+
+    <div class="wrap">
+      <h1>Edukacja <em>to inwestycja</em></h1>
+      <p class="lead">
+        Obywatelski projekt ustawy <strong>„Godne płace i wysoki prestiż nauczycieli”</strong>
+        — podpisany przez 250&nbsp;tysięcy obywateli — czeka w&nbsp;Sejmie od&nbsp;18&nbsp;listopada 2021&nbsp;roku.
+      </p>
+
+      <div class="counter" role="timer" aria-label="Czas od złożenia projektu w Sejmie">
+        <div class="unit">
+          <span class="num" id="c-days">0000</span>
+          <span class="lbl">dni</span>
+        </div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit">
+          <span class="num" id="c-hours">00</span>
+          <span class="lbl">godzin</span>
+        </div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit">
+          <span class="num" id="c-mins">00</span>
+          <span class="lbl">minut</span>
+        </div>
+        <span class="sep" aria-hidden="true">:</span>
+        <div class="unit">
+          <span class="num" id="c-secs">00</span>
+          <span class="lbl">sekund</span>
+        </div>
+      </div>
+      <p class="counter-caption">
+        Tyle czasu minęło od chwili, gdy inicjatywa obywatelska trafiła do Sejmu.
+        To już <strong id="c-human">ponad 4 lata</strong>. Ustawy wciąż nie ma.
+      </p>
+
+      <div class="cta-row">
+        <a class="pill" href="#petycja">Podpisz petycję do Premiera</a>
+        <a class="pill pill--ghost" href="#licznik">Zobacz, co się działo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LICZNIK MROŻENIA / OŚ CZASU ============ -->
+  <section id="licznik" class="on-dark">
+    <div class="wrap">
+      <span class="kicker">Licznik mrożenia projektu</span>
+      <h2 class="reveal">Inwestycja, która czeka na decyzję</h2>
+      <p class="section-intro reveal">
+        Inicjatywa obywatelska to najbardziej demokratyczna droga tworzenia prawa.
+        Ta droga zatrzymała się w&nbsp;sejmowej „zamrażarce”. Oto jej dotychczasowy przebieg.
+      </p>
+
+      <!-- Daty do potwierdzenia z ZNP przed publikacją -->
+      <ol class="timeline" role="list">
+        <li class="event reveal">
+          <time datetime="2021-11-18">18 listopada 2021</time>
+          <h3>250&nbsp;000 podpisów trafia do Sejmu</h3>
+          <p>ZNP składa obywatelski projekt ustawy „Godne płace i&nbsp;wysoki prestiż nauczycieli”,
+             wiążący wynagrodzenia nauczycieli z&nbsp;przeciętnym wynagrodzeniem w&nbsp;gospodarce.</p>
+        </li>
+        <li class="event event--frozen reveal">
+          <time datetime="2021-11">2021–2023</time>
+          <h3>Projekt w sejmowej „zamrażarce”</h3>
+          <p>Przez całą IX kadencję projekt nie doczekał się pierwszego czytania.
+             Licznik mrożenia zaczyna bić.</p>
+        </li>
+        <li class="event reveal">
+          <time datetime="2024-01">styczeń 2024</time>
+          <h3>Pierwsze czytanie w Sejmie</h3>
+          <p>Po ponad dwóch latach projekt (druk nr&nbsp;28) przechodzi pierwsze czytanie
+             i&nbsp;zostaje skierowany do Komisji Edukacji i&nbsp;Nauki.</p>
+        </li>
+        <li class="event reveal">
+          <time datetime="2025-03-06">6 marca 2025</time>
+          <h3>Rusza podkomisja nadzwyczajna</h3>
+          <p>ZNP przedkłada pakiet poprawek dostosowujących projekt do aktualnego stanu prawnego.
+             Prace toczą się bez rozstrzygnięcia.</p>
+        </li>
+        <li class="event event--frozen reveal">
+          <time id="today-date" datetime="">dziś</time>
+          <h3>Ustawy wciąż nie ma</h3>
+          <p>Licznik bije dalej. Każdy dzień zwłoki to dzień, w&nbsp;którym edukacja
+             traktowana jest jak koszt — a&nbsp;nie jak inwestycja.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ GODNE PŁACE ============ -->
+  <section id="godne-place">
+    <div class="wrap">
+      <span class="kicker">Godne płace</span>
+      <h2 class="reveal">O co chodzi w projekcie obywatelskim?</h2>
+      <p class="section-intro reveal">
+        Projekt „Godne płace i&nbsp;wysoki prestiż nauczycieli” wiąże zarobki nauczycieli
+        z&nbsp;przeciętnym wynagrodzeniem w&nbsp;gospodarce narodowej. Gdy rośnie gospodarka —
+        rosną płace nauczycieli. Automatycznie, bez corocznych targów o&nbsp;budżet.
+      </p>
+
+      <div class="cards">
+        <div class="card reveal">
+          <span class="big">250 000</span>
+          <p>obywateli podpisało się pod projektem. To jedna z&nbsp;największych inicjatyw
+             obywatelskich ostatnich lat.</p>
+        </div>
+        <div class="card reveal">
+          <span class="big">Średnia krajowa</span>
+          <p>staje się punktem odniesienia dla pensji nauczycielskich — koniec z&nbsp;płacami
+             oderwanymi od realiów gospodarki.</p>
+        </div>
+        <div class="card reveal">
+          <span class="big">Prestiż zawodu</span>
+          <p>godne wynagrodzenie zatrzyma odpływ nauczycieli ze szkół i&nbsp;przyciągnie
+             do zawodu najlepszych absolwentów.</p>
+        </div>
+      </div>
+
+      <!-- Miejsce na infografiki ZNP — podmienić placeholdery na dostarczone pliki -->
+      <div class="infographics" aria-label="Infografiki kampanii">
+        <div class="infographic-slot">Miejsce na infografikę ZNP #1</div>
+        <div class="infographic-slot">Miejsce na infografikę ZNP #2</div>
+        <div class="infographic-slot">Miejsce na infografikę ZNP #3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PETYCJA ============ -->
+  <section id="petycja" class="on-dark">
+    <div class="wrap">
+      <span class="kicker">Petycja do Premiera</span>
+      <h2 class="reveal">Odmroźcie inwestycję w edukację</h2>
+      <p class="section-intro reveal">
+        Domagamy się podjęcia i&nbsp;zakończenia prac nad obywatelskim projektem
+        „Godne płace i&nbsp;wysoki prestiż nauczycieli”. Dołącz swój głos —
+        podpisanie petycji zajmuje mniej niż minutę.
+      </p>
+      <!-- TODO: podpiąć docelowy adres petycji od ZNP -->
+      <a class="pill pill--big reveal" href="#" aria-disabled="true">Podpisz petycję</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="https://znp.edu.pl" aria-label="Strona główna ZNP">
+          <img src="assets/znp-logo.png" alt="Logo ZNP">
+        </a>
+        <div>
+          <p class="f-name">Związek Nauczycielstwa Polskiego</p>
+          <p class="f-tick">Licznik mrożenia bije już <strong><span id="f-days">—</span> dni</strong>.</p>
+        </div>
+      </div>
+      <div class="f-cols">
+        <nav class="f-col f-col--sections" aria-label="Sekcje strony">
+          <p class="f-head">Na tej stronie</p>
+          <a href="#godne-place">Godne płace</a>
+          <a href="#licznik">Licznik mrożenia</a>
+          <a href="#petycja">Petycja do Premiera</a>
+        </nav>
+        <nav class="f-col" aria-label="ZNP w sieci">
+          <p class="f-head">ZNP w sieci</p>
+          <a href="https://znp.edu.pl">znp.edu.pl</a>
+          <a href="https://www.facebook.com/znpedupl">Facebook</a>
+          <a href="https://x.com/znp_edu_pl">X (Twitter)</a>
+        </nav>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>© Związek Nauczycielstwa Polskiego</p>
+      <p>Kampania „Edukacja to inwestycja”</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Licznik mrożenia projektu =====
+  // Punkt startowy: złożenie 250 tys. podpisów w Sejmie — 18 listopada 2021 r.
+  // (data do potwierdzenia z ZNP; zmiana wymaga edycji tylko tej jednej linii)
+  const FREEZE_START = new Date('2021-11-18T12:00:00+01:00');
+
+  const $ = id => document.getElementById(id);
+  const pad = (n, w = 2) => String(n).padStart(w, '0');
+
+  function tick() {
+    const now = new Date();
+    let diff = Math.max(0, Math.floor((now - FREEZE_START) / 1000));
+    const days  = Math.floor(diff / 86400);
+    const hours = Math.floor(diff % 86400 / 3600);
+    const mins  = Math.floor(diff % 3600 / 60);
+    const secs  = diff % 60;
+    $('c-days').textContent  = pad(days, 4);
+    $('c-hours').textContent = pad(hours);
+    $('c-mins').textContent  = pad(mins);
+    $('c-secs').textContent  = pad(secs);
+    $('f-days').textContent  = days;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // „To już X lat i Y miesięcy”
+  (function humanSpan() {
+    const now = new Date();
+    let years  = now.getFullYear() - FREEZE_START.getFullYear();
+    let months = now.getMonth() - FREEZE_START.getMonth();
+    if (now.getDate() < FREEZE_START.getDate()) months--;
+    if (months < 0) { years--; months += 12; }
+    const yWord = years === 1 ? 'rok' : (years % 10 >= 2 && years % 10 <= 4 && (years % 100 < 12 || years % 100 > 14)) ? 'lata' : 'lat';
+    const mWord = months === 1 ? 'miesiąc' : (months % 10 >= 2 && months % 10 <= 4) ? 'miesiące' : 'miesięcy';
+    $('c-human').textContent = months > 0
+      ? `${years} ${yWord} i ${months} ${mWord}`
+      : `${years} ${yWord}`;
+  })();
+
+  // data „dziś” na osi czasu — zawsze bieżąca data czytelnika (czas lokalny)
+  (function todayLabel() {
+    const el = $('today-date');
+    const now = new Date();
+    el.dateTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    el.textContent = 'dziś — ' + now.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+  })();
+
+  // ===== menu mobilne (hamburger) =====
+  (function mobileMenu() {
+    const btn = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    if (!btn || !menu) return;
+    const close = () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) { close(); btn.focus(); }
+    });
+  })();
+
+  // ===== animacja wejścia (z poszanowaniem prefers-reduced-motion) =====
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
