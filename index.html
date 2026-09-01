@@ -7,7 +7,7 @@
 <meta name="description" content="Obywatelska inicjatywa ZNP „Godne płace i wysoki prestiż nauczycieli” czeka w Sejmie od 18 listopada 2021 r. Licznik mrożenia projektu bije. Edukacja to inwestycja, nie koszt.">
 <!-- TODO: przed publikacją podmienić na absolutny URL produkcyjny -->
 <meta property="og:title" content="Edukacja to inwestycja">
-<meta property="og:description" content="Licznik mrożenia obywatelskiego projektu ZNP w Sejmie bije od 18 listopada 2021 r. Podpisz petycję do Premiera.">
+<meta property="og:description" content="Licznik mrożenia obywatelskiego projektu ZNP w Sejmie bije od 18 listopada 2021 r. Przeczytaj petycję do Premiera.">
 <meta property="og:image" content="znp_KV_edukacja-to-inwestycja_b.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/znp-logo.png" type="image/png">
@@ -125,12 +125,6 @@
   }
   .hero .wrap { position: relative; z-index: 1; }
 
-  /*
-    MIEJSCE NA GRAFIKĘ ZNP: docelowo w hero wchodzi wycięty Kopernik z KV
-    (warstwa PNG bez tła od grafika ZNP) — pozycjonowany absolutnie po lewej,
-    za treścią. Patrz klasa .kopernik-slot niżej.
-  */
-
   .hero h1 {
     font-size: clamp(3rem, 9vw, 6.8rem);
     line-height: .95; letter-spacing: -.01em;
@@ -175,6 +169,15 @@
 
   .hero .cta-row { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: clamp(2rem, 5vh, 3rem); }
 
+  .kopernik-mobile {
+    display: block; width: 100%; max-width: 34rem; height: auto;
+    margin: 1.4rem 0 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+
   /* nakładki na KV — widoczne tylko na desktopie */
   .kv-nav, .kv-logo-link { display: none; }
 
@@ -199,6 +202,7 @@
       background: var(--raspberry) url("znp_KV_edukacja-to-inwestycja_b.jpg") center / 100% 100% no-repeat;
     }
     .hero svg.chart { display: none; }
+    .kopernik-mobile { display: none; }
     .hero .wrap { position: static; }
     .hero .cta-row { display: none; }
     /* treść hero czytelna dla czytników ekranu — wizualnie zastępuje ją grafika */
@@ -266,7 +270,7 @@
     width: 2px; height: 12px; background: var(--vermilion);
   }
   .event--frozen::before { background: transparent; border: 2px solid var(--line); }
-  .event time {
+  .event time, .event .date {
     display: block; font-size: .8rem; font-weight: 800; letter-spacing: .18em;
     text-transform: uppercase; color: var(--white-soft); margin-bottom: .35rem;
   }
@@ -314,6 +318,32 @@
     margin-top: 2.4rem;
     font-size: 1rem; padding: 1.1rem 3rem;
   }
+  /* petycja do przeczytania — rozwijany list */
+  .apel summary { list-style: none; cursor: pointer; }
+  .apel summary::-webkit-details-marker { display: none; }
+  .apel summary .when-open { display: none; }
+  .apel[open] summary .when-closed { display: none; }
+  .apel[open] summary .when-open { display: inline; }
+  .apel-letter {
+    margin: 2.4rem auto 0; max-width: 46rem; text-align: left;
+    background: var(--white); color: var(--plum);
+    padding: clamp(1.6rem, 4vw, 3rem);
+  }
+  .apel-letter .meta { font-size: .88rem; color: #56203B; margin-bottom: 1.8rem; line-height: 1.5; }
+  .apel-letter .meta p { margin: 0; }
+  .apel-letter h3 { font-size: 1.25rem; font-weight: 800; color: var(--raspberry); margin: 0 0 1.2rem; }
+  .apel-letter p { margin: 0 0 1rem; font-size: .98rem; line-height: 1.6; }
+  .apel-letter blockquote {
+    margin: 0 0 .6rem; padding: .3rem 0 .3rem 1.1rem;
+    border-left: 4px solid var(--vermilion); font-style: italic; font-size: 1.05rem;
+  }
+  .apel-letter ul { margin: 0 0 1rem 1.2rem; padding: 0; }
+  .apel-letter li { margin-bottom: .55rem; font-size: .98rem; line-height: 1.55; }
+  .apel-letter li::marker { color: var(--vermilion); }
+  .apel-letter .sign { margin-top: 2rem; font-weight: 800; font-size: 1.05rem; }
+  .apel-letter .sign span { display: block; font-weight: 400; font-size: .88rem; color: #56203B; margin: .2rem 0; }
+  .apel-letter .fn { margin: 1.8rem 0 0; font-size: .78rem; color: #56203B; word-break: break-all; }
+  .apel-letter .fn a, .apel-letter sup a { color: var(--raspberry); }
 
   /* ---------- stopka ---------- */
   footer { background: var(--plum); padding: 3.2rem 0 2rem; }
@@ -438,6 +468,9 @@
         — podpisany przez 250&nbsp;tysięcy obywateli — czeka w&nbsp;Sejmie od&nbsp;18&nbsp;listopada 2021&nbsp;roku.
       </p>
 
+      <!-- Kopernik na mobile — wycinek z KV (assets/kopernik-mobile.jpg); na desktopie jest w tle hero -->
+      <img class="kopernik-mobile" src="assets/kopernik-mobile.jpg" alt="" width="660" height="380">
+
       <div class="counter" role="timer" aria-label="Czas od złożenia projektu w Sejmie">
         <div class="unit">
           <span class="num" id="c-days">0000</span>
@@ -465,7 +498,7 @@
       </p>
 
       <div class="cta-row">
-        <a class="pill" href="#petycja">Podpisz petycję do Premiera</a>
+        <a class="pill" href="#petycja">Przeczytaj petycję</a>
         <a class="pill pill--ghost" href="#licznik">Zobacz, co się działo</a>
       </div>
     </div>
@@ -481,7 +514,7 @@
         Ta droga zatrzymała się w&nbsp;sejmowej „zamrażarce”. Oto jej dotychczasowy przebieg.
       </p>
 
-      <!-- Daty do potwierdzenia z ZNP przed publikacją -->
+      <!-- Treść i daty wg poprawek ZNP (sierpień 2026) -->
       <ol class="timeline" role="list">
         <li class="event reveal">
           <time datetime="2021-11-18">18 listopada 2021</time>
@@ -490,28 +523,39 @@
              wiążący wynagrodzenia nauczycieli z&nbsp;przeciętnym wynagrodzeniem w&nbsp;gospodarce.</p>
         </li>
         <li class="event event--frozen reveal">
-          <time datetime="2021-11">2021–2023</time>
+          <time datetime="2022-02">2021–2023</time>
           <h3>Projekt w sejmowej „zamrażarce”</h3>
-          <p>Przez całą IX kadencję projekt nie doczekał się pierwszego czytania.
-             Licznik mrożenia zaczyna bić.</p>
+          <p>Projekt po pierwszym czytaniu w&nbsp;lutym 2022 roku przez całą IX kadencję Sejmu
+             nie był procedowany. Licznik mrożenia ruszył.</p>
         </li>
         <li class="event reveal">
           <time datetime="2024-01">styczeń 2024</time>
           <h3>Pierwsze czytanie w Sejmie</h3>
-          <p>Po ponad dwóch latach projekt (druk nr&nbsp;28) przechodzi pierwsze czytanie
+          <p>W&nbsp;nowej X kadencji Sejmu projekt (druk 28) ponownie trafia do pierwszego czytania
              i&nbsp;zostaje skierowany do Komisji Edukacji i&nbsp;Nauki.</p>
         </li>
         <li class="event reveal">
-          <time datetime="2025-03-06">6 marca 2025</time>
+          <time datetime="2024-09-13">13 września 2024</time>
           <h3>Rusza podkomisja nadzwyczajna</h3>
-          <p>ZNP przedkłada pakiet poprawek dostosowujących projekt do aktualnego stanu prawnego.
-             Prace toczą się bez rozstrzygnięcia.</p>
+          <p>W&nbsp;Sejmie startuje podkomisja nadzwyczajna do rozpatrzenia obywatelskiego projektu.</p>
+        </li>
+        <li class="event reveal">
+          <time datetime="2024-11-22">22 listopada 2024</time>
+          <h3>Premier obiecuje przyspieszenie</h3>
+          <p>Premier Donald Tusk obiecuje na 43. Krajowym Zjeździe ZNP przyspieszenie prac nad projektem
+             i&nbsp;zapowiada, że „Nie będzie już zwłoki!”</p>
+        </li>
+        <li class="event reveal">
+          <time datetime="2025-03-06">6 marca 2025</time>
+          <h3>ZNP przedstawia poprawki</h3>
+          <p>Na posiedzeniu podkomisji ZNP przedstawia poprawki dostosowujące projekt
+             do obecnego stanu prawnego.</p>
         </li>
         <li class="event event--frozen reveal">
-          <time id="today-date" datetime="">dziś</time>
+          <span class="date">Obecnie</span>
           <h3>Ustawy wciąż nie ma</h3>
-          <p>Licznik bije dalej. Każdy dzień zwłoki to dzień, w&nbsp;którym edukacja
-             traktowana jest jak koszt — a&nbsp;nie jak inwestycja.</p>
+          <p>Licznik bije dalej. Mimo obietnic projekt ZNP nie jest procedowany. Każdy dzień zwłoki
+             to dzień, w&nbsp;którym edukacja traktowana jest jak koszt — a&nbsp;nie jak inwestycja.</p>
         </li>
       </ol>
     </div>
@@ -524,8 +568,8 @@
       <h2 class="reveal">O co chodzi w projekcie obywatelskim?</h2>
       <p class="section-intro reveal">
         Projekt „Godne płace i&nbsp;wysoki prestiż nauczycieli” wiąże zarobki nauczycieli
-        z&nbsp;przeciętnym wynagrodzeniem w&nbsp;gospodarce narodowej. Gdy rośnie gospodarka —
-        rosną płace nauczycieli. Automatycznie, bez corocznych targów o&nbsp;budżet.
+        z&nbsp;przeciętnym wynagrodzeniem w&nbsp;gospodarce. To gwarantuje, że pensje nauczycieli
+        będą rosły wraz ze „średnią krajową”. Automatycznie, bez corocznych decyzji polityków.
       </p>
 
       <div class="cards">
@@ -559,14 +603,68 @@
   <section id="petycja" class="on-dark">
     <div class="wrap">
       <span class="kicker">Petycja do Premiera</span>
-      <h2 class="reveal">Odmroźcie inwestycję w edukację</h2>
+      <h2 class="reveal">Koniec z mrożeniem projektu! Czas na inwestycję w edukację!</h2>
       <p class="section-intro reveal">
         Domagamy się podjęcia i&nbsp;zakończenia prac nad obywatelskim projektem
-        „Godne płace i&nbsp;wysoki prestiż nauczycieli”. Dołącz swój głos —
-        podpisanie petycji zajmuje mniej niż minutę.
+        „Godne płace i&nbsp;wysoki prestiż nauczycieli”. Wzywamy Premiera i&nbsp;rząd
+        do pilnego uchwalenia i&nbsp;wprowadzenia w&nbsp;życie inicjatywy ZNP!
+        Czas na dotrzymanie obietnic!
       </p>
-      <!-- TODO: podpiąć docelowy adres petycji od ZNP -->
-      <a class="pill pill--big reveal" href="#" aria-disabled="true">Podpisz petycję</a>
+
+      <!-- Petycja nie zbiera podpisów — jest do przeczytania (treść od ZNP, apel z 31.08.2026) -->
+      <details class="apel reveal" id="apel">
+        <summary class="pill pill--big">
+          <span class="when-closed">Przeczytaj petycję</span><span class="when-open">Zwiń petycję</span>
+        </summary>
+        <article class="apel-letter">
+          <div class="meta">
+            <p>Warszawa, 31 sierpnia 2026 r.</p>
+            <p style="margin-top:1rem"><strong>Sz. P. Donald Tusk</strong><br>Prezes Rady Ministrów<br>Al. Ujazdowskie 1/3<br>Warszawa</p>
+          </div>
+          <h3>Szanowny Panie Premierze,</h3>
+          <blockquote>„Zobowiązuję się dzisiaj, że przyspieszymy prace nad projektem obywatelskim. Nie będzie już zwłoki”</blockquote>
+          <p>– to deklaracja, którą złożył Pan publicznie podczas XLIII Krajowego Zjazdu Delegatów Związku Nauczycielstwa Polskiego 22 listopada 2024 roku.<sup><a href="#apel-fn1" id="apel-ref1">[1]</a></sup></p>
+          <p>Obietnica dotyczyła obywatelskiego projektu ustawy autorstwa ZNP „Godne płace i wysoki prestiż nauczycieli”, który zakłada powiązanie wysokości wynagrodzeń nauczycieli z wysokością przeciętnego wynagrodzenia w gospodarce.</p>
+          <p>Proponowany przez ZNP nowy system kształtowania wynagrodzeń nauczycieli poparło swoimi podpisami ponad 250 tys. obywateli. Po raz pierwszy trafił on do Sejmu za rządów Zjednoczonej Prawicy w 2021 r. i utknął w sejmowej „zamrażarce”.</p>
+          <p>Po przejęciu władzy przez nową koalicję rządzącą projekt został „odmrożony” w Sejmie X kadencji, a w styczniu 2024 r. odbyło się jego pierwsze czytanie. Koalicja obiecywała inną politykę – bardziej uczciwą i bliższą ludziom. Sejmowa „zamrażarka” miała być wyłączona!</p>
+          <p><strong>Niestety! Sejm nie pracuje nad projektem ZNP!</strong></p>
+          <p>Od pierwszego czytania projektu „Godne płace…” w Sejmie X kadencji mija dwa i pół roku!</p>
+          <p>Od czasu powołania we wrześniu 2024 r. podkomisji nadzwyczajnej do rozpatrzenia naszego projektu mijają dwa lata. Od półtora roku podkomisja nie obradowała ani razu.</p>
+          <p>Pomimo przesyłanych przez ZNP do rządu i Sejmu apeli, pism i petycji w sprawie pilnego podjęcia prac nad ustawą „Godne płace…” do tej pory nie otrzymaliśmy informacji o powodach ponownego „zamrożenia” naszego projektu. Ani o planach rządu w tej sprawie.</p>
+          <p>250 tys. obywateli, którzy złożyli podpis pod projektem, oraz ponad 700 tys. nauczycieli i nauczycielek w naszym kraju, nie zasługują na takie traktowanie.</p>
+          <p>Tym bardziej że przedstawiciele obecnej koalicji rządzącej – politycy KO, PSL, Trzeciej Drogi i Lewicy – złożyli 9 października 2023 r. pisemną deklarację poparcia naszego projektu. W „Porozumieniu na rzecz edukacji” podpisanym z ZNP politycy ówczesnej opozycji demokratycznej zobowiązali się do „realnej poprawy sytuacji materialnej nauczycieli poprzez powiązanie systemu wynagradzania ze średnim wynagrodzeniem w gospodarce”.</p>
+          <p><strong>Dlatego wzywamy Pana, rząd koalicyjny oraz większość rządową w parlamencie do pilnego uchwalenia i wprowadzenia w życie inicjatywy ZNP „Godne płace i wysoki prestiż nauczycieli”!</strong></p>
+          <p>Domagamy się wprowadzenia systemowego rozwiązania, które sprawi, że płace nauczycieli nie będą pozostawały w tyle za zarobkami innych grup zawodowych.</p>
+          <p>Dzisiaj różnica między wynagrodzeniem zasadniczym nauczyciela początkującego a płacą minimalną w kraju wynosi jedynie 502 zł. Obecnie przeciętne wynagrodzenie w kraju jest aż o 2,8 tys. wyższe niż wynagrodzenie zasadnicze nauczyciela dyplomowanego.</p>
+          <p>Chcemy, aby zarobki nauczycieli były porównywalne do zarobków w gospodarce. Po raz kolejny przypominamy: Nauczyciele to dobrze wykształceni profesjonaliści wykonujący odpowiedzialny społecznie zawód.</p>
+          <p>Chcemy zarabiać adekwatnie do wysokiego poziomu kompetencji, zakresu odpowiedzialności i znaczenia naszej pracy dla przyszłości kraju!</p>
+          <p>My, uczestnicy i uczestniczki Ogólnopolskiej Manifestacji Nauczycieli i Pracowników Oświaty ZNP, odbywającej się 31 sierpnia 2026 roku przed Kancelarią Prezesa Rady Ministrów pod hasłem „Politycy do tablicy! Dotrzymajcie słowa!”, domagamy się:</p>
+          <ul>
+            <li>Pilnego uchwalenia obywatelskiej inicjatywy ZNP „Godne płace…”, która zakłada powiązanie płac nauczycieli z przeciętnym wynagrodzeniem w gospodarce.</li>
+            <li>15-proc. podwyżki wynagrodzeń w 2027 roku, a nie waloryzacji płac na poziomie 3 proc.</li>
+            <li>Zmian w pragmatyce zawodowej nauczycieli dotyczących m.in.: świadczeń kompensacyjnych, postępowań dyscyplinarnych, awansu zawodowego, rozliczania godzin nadliczbowych i pracy podczas wycieczek szkolnych.</li>
+            <li>Podniesienia prestiżu zawodu nauczyciela.</li>
+          </ul>
+          <p>Te zmiany są konieczne, bo dzisiaj system edukacji w Polsce funkcjonuje w stanie permanentnej zmiany i chronicznego przeciążenia nauczycieli i nauczycielek.</p>
+          <p>Jak wynika z „Ogólnopolskiego badania na temat ryzyka psychologicznego i stresu w zawodzie nauczyciela” przeprowadzonego na zlecenie ZNP przez naukowczynie z Uniwersytetu Warszawskiego:</p>
+          <ul>
+            <li>polska szkoła opiera się dziś na indywidualnym poświęceniu, które zużywa zasoby psychiczne nauczycieli szybciej, niż system pozwala je odbudować. Nauczyciele nie stracili powołania, ale tracą siły, by je realizować, funkcjonując w stanie przewlekłej pracy na rezerwach,</li>
+            <li>50 proc. nauczycieli doświadcza wysokiego lub bardzo wysokiego poziomu skumulowanego stresu. Jednym z powodów tego stresu są niskie wynagrodzenia nieadekwatne do odpowiedzialności zawodowej i zmuszające do pracy nawet na kilku etatach.</li>
+          </ul>
+          <p>Jeśli system nie przejmie odpowiedzialności za poprawę warunków pracy i płacy, polskiej szkole grozi głęboka zapaść jakościowa wynikająca z wypalenia tych, którzy w niej pozostali.</p>
+          <p><strong>Panie Premierze,</strong></p>
+          <p>na Zjeździe ZNP w 2024 r. mówił Pan również, że „Polska szkoła powinna być przedmiotem naszej wspólnej troski, ponieważ to dzięki edukacji naród jest gotowy do walki o swoje bezpieczeństwo w trudnych czasach”.</p>
+          <p>Mówił Pan, że kluczowy dla przyszłości tego zawodu jest także szacunek społeczeństwa: „Niech stąd te słowa popłyną i od Was, i ode mnie do wszystkich polskich rodziców: szanujcie polskich nauczycieli, szanujcie polskie nauczycielki”.</p>
+          <p><strong>Panie Premierze,</strong></p>
+          <p>czas na szacunek i dotrzymanie obietnic złożonych polskim nauczycielom i nauczycielkom;<br>czas na uchwalenie projektu „Godne płace nauczycieli”.</p>
+          <p class="sign">
+            <span>W imieniu uczestników i uczestniczek Ogólnopolskiej Manifestacji Nauczycieli i Pracowników Oświaty ZNP</span>
+            Sławomir Broniarz
+            <span>Prezes ZNP</span>
+          </p>
+          <p class="fn" id="apel-fn1">[1] Źródło: <a href="https://www.gov.pl/web/premier/edukacja-jest-najwazniejsza--od-niej-zalezy-nasze-bezpieczenstwo" rel="noopener">gov.pl/web/premier/edukacja-jest-najwazniejsza--od-niej-zalezy-nasze-bezpieczenstwo</a></p>
+        </article>
+      </details>
     </div>
   </section>
 
@@ -643,14 +741,6 @@
     $('c-human').textContent = months > 0
       ? `${years} ${yWord} i ${months} ${mWord}`
       : `${years} ${yWord}`;
-  })();
-
-  // data „dziś” na osi czasu — zawsze bieżąca data czytelnika (czas lokalny)
-  (function todayLabel() {
-    const el = $('today-date');
-    const now = new Date();
-    el.dateTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-    el.textContent = 'dziś — ' + now.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
   })();
 
   // ===== menu mobilne (hamburger) =====
