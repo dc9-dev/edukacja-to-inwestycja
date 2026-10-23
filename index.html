@@ -290,25 +290,17 @@
     border: 2px solid var(--raspberry);
     padding: 1.8rem 1.6rem;
   }
+  /* infografika ZNP — na pełną szerokość kafla, nad tekstem */
+  .card img {
+    display: block; width: calc(100% + 3.2rem); max-width: none; height: auto;
+    margin: -1.8rem -1.6rem 1.4rem;
+  }
   .card .big {
     display: block; font-weight: 900; color: var(--raspberry);
     font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; margin-bottom: .7rem;
   }
   .card p { font-size: .95rem; }
 
-  .infographics {
-    margin-top: 1.4rem;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
-  }
-  /* placeholdery — podmienić na infografiki od ZNP */
-  .infographic-slot {
-    aspect-ratio: 4 / 5;
-    border: 2px dashed rgba(159,0,67,.45);
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    padding: 1.2rem;
-    color: rgba(159,0,67,.75);
-    font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  }
 
   /* ---------- petycja ---------- */
   #petycja { text-align: center; }
@@ -392,11 +384,11 @@
 
   /* ---------- responsywność ---------- */
   @media (max-width: 900px) {
-    .cards, .infographics { grid-template-columns: 1fr 1fr; }
+    .cards { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
     .pill { padding: .55rem 1.1rem; font-size: .72rem; }
-    .cards, .infographics { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
     /* wąski ekran: dni na całą szerokość, pod spodem g/m/s — bez dwukropków */
     .counter {
       width: 100%; display: grid; grid-template-columns: repeat(3, 1fr);
@@ -574,28 +566,28 @@
 
       <div class="cards">
         <div class="card reveal">
+          <img src="assets/infografika-podpisy.jpg" loading="lazy" width="1200" height="1500"
+               alt="Las uniesionych dłoni i ikona ołówka — symbol 250 tysięcy podpisów pod projektem">
           <span class="big">250 000</span>
           <p>obywateli podpisało się pod projektem. To jedna z&nbsp;największych inicjatyw
              obywatelskich ostatnich lat.</p>
         </div>
         <div class="card reveal">
+          <img src="assets/infografika-srednia.jpg" loading="lazy" width="1200" height="1500"
+               alt="Dłonie z portfelem i kartą płatniczą, ikona wagi — powiązanie płac ze średnią krajową">
           <span class="big">Średnia krajowa</span>
           <p>staje się punktem odniesienia dla pensji nauczycielskich — koniec z&nbsp;płacami
              oderwanymi od realiów gospodarki.</p>
         </div>
         <div class="card reveal">
+          <img src="assets/infografika-prestiz.jpg" loading="lazy" width="1200" height="1500"
+               alt="Nauczycielka pisząca na tablicy i ikona pucharu — prestiż zawodu nauczyciela">
           <span class="big">Prestiż zawodu</span>
           <p>godne wynagrodzenie zatrzyma odpływ nauczycieli ze szkół i&nbsp;przyciągnie
              do zawodu najlepszych absolwentów.</p>
         </div>
       </div>
 
-      <!-- Miejsce na infografiki ZNP — podmienić placeholdery na dostarczone pliki -->
-      <div class="infographics" aria-label="Infografiki kampanii">
-        <div class="infographic-slot">Miejsce na infografikę ZNP #1</div>
-        <div class="infographic-slot">Miejsce na infografikę ZNP #2</div>
-        <div class="infographic-slot">Miejsce na infografikę ZNP #3</div>
-      </div>
     </div>
   </section>
 
